@@ -11,6 +11,10 @@ WEBHOOK_URL = os.environ["WEBHOOK_URL"]
 last_heartbeat = time.time()
 offline = False
 
+@app.route("/")
+def home():
+    return "Visionary Monitor is online!"
+
 @app.route("/heartbeat", methods=["POST"])
 def heartbeat():
     global last_heartbeat
